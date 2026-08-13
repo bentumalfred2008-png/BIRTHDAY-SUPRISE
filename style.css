@@ -1,0 +1,1356 @@
+:root {
+
+    --pink: #ff4f81;
+    --light-pink: #ff9fba;
+    --soft-pink: #ffd8e4;
+    --purple: #8e2de2;
+    --dark: #150017;
+
+}
+
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #54134c,
+            #150017 70%
+        );
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================
+   SCREENS
+===================================== */
+
+.screen {
+
+    display: none;
+
+    min-height: 100vh;
+
+    width: 100%;
+
+    padding: 30px 20px;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+.screen.active {
+
+    display: flex;
+
+    animation:
+        screenIn .8s ease;
+
+}
+
+
+@keyframes screenIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.96)
+            translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================
+   FLOATING HEARTS
+===================================== */
+
+.floating-hearts {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 0;
+
+}
+
+
+.floating-hearts span {
+
+    position: absolute;
+
+    font-size: 25px;
+
+    opacity: .15;
+
+    animation:
+        floatHeart 10s linear infinite;
+
+}
+
+
+.floating-hearts span:nth-child(1) {
+
+    left: 5%;
+
+    animation-delay: 0s;
+
+}
+
+
+.floating-hearts span:nth-child(2) {
+
+    left: 20%;
+
+    animation-delay: 2s;
+
+}
+
+
+.floating-hearts span:nth-child(3) {
+
+    left: 35%;
+
+    animation-delay: 4s;
+
+}
+
+
+.floating-hearts span:nth-child(4) {
+
+    left: 50%;
+
+    animation-delay: 1s;
+
+}
+
+
+.floating-hearts span:nth-child(5) {
+
+    left: 65%;
+
+    animation-delay: 3s;
+
+}
+
+
+.floating-hearts span:nth-child(6) {
+
+    left: 78%;
+
+    animation-delay: 5s;
+
+}
+
+
+.floating-hearts span:nth-child(7) {
+
+    left: 90%;
+
+    animation-delay: 2s;
+
+}
+
+
+@keyframes floatHeart {
+
+    from {
+
+        transform:
+            translateY(110vh)
+            rotate(0deg);
+
+    }
+
+    to {
+
+        transform:
+            translateY(-120px)
+            rotate(360deg);
+
+    }
+
+}
+
+
+/* =====================================
+   START SCREEN
+===================================== */
+
+.start-content {
+
+    width: 100%;
+
+    max-width: 750px;
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.giant-heart {
+
+    font-size:
+        clamp(70px, 15vw, 120px);
+
+    animation:
+        heartbeat 1.3s infinite;
+
+    filter:
+        drop-shadow(
+            0 0 25px var(--pink)
+        );
+
+}
+
+
+.start-content h1 {
+
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(2.5rem, 8vw, 5rem);
+
+    color: var(--light-pink);
+
+    text-shadow:
+        0 0 10px white,
+        0 0 30px var(--pink),
+        0 0 60px var(--pink);
+
+}
+
+
+.subtitle {
+
+    font-size: 1.3rem;
+
+    color: var(--soft-pink);
+
+}
+
+
+.intro-card {
+
+    margin-top: 30px;
+
+    padding: 35px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    box-shadow:
+        0 0 35px
+        rgba(255,79,129,.25);
+
+}
+
+
+.intro-card h2 {
+
+    color: var(--light-pink);
+
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.main-button,
+.secret-button,
+.close-button {
+
+    border: none;
+
+    border-radius: 30px;
+
+    padding:
+        14px 28px;
+
+    margin-top: 20px;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f81,
+            #ff7eb3
+        );
+
+    box-shadow:
+        0 0 20px
+        rgba(255,79,129,.5);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+
+}
+
+
+.main-button:hover,
+.secret-button:hover,
+.close-button:hover {
+
+    transform:
+        scale(1.07);
+
+    box-shadow:
+        0 0 35px
+        rgba(255,79,129,.8);
+
+}
+
+
+/* =====================================
+   QUESTIONS
+===================================== */
+
+.question-card {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-width: 800px;
+
+    text-align: center;
+
+    padding:
+        45px 25px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    box-shadow:
+        0 0 45px
+        rgba(255,79,129,.25);
+
+}
+
+
+.question-number {
+
+    color: var(--light-pink);
+
+    font-weight: bold;
+
+    font-size: 1.1rem;
+
+}
+
+
+.question-icon {
+
+    font-size: 75px;
+
+    margin: 15px;
+
+    animation:
+        heartbeat 1.3s infinite;
+
+}
+
+
+.question-card h2 {
+
+    font-size:
+        clamp(
+            1.7rem,
+            5vw,
+            3rem
+        );
+
+}
+
+
+.question-card p {
+
+    color: var(--soft-pink);
+
+}
+
+
+.answer-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-top: 30px;
+
+}
+
+
+.yes-button,
+.no-button {
+
+    min-width: 140px;
+
+    padding:
+        14px 25px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        .3s ease;
+
+}
+
+
+.yes-button {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f81,
+            #ff7eb3
+        );
+
+    box-shadow:
+        0 0 20px
+        rgba(255,79,129,.4);
+
+}
+
+
+.no-button {
+
+    background:
+        rgba(255,255,255,.12);
+
+}
+
+
+.yes-button:hover,
+.no-button:hover {
+
+    transform:
+        scale(1.08);
+
+}
+
+
+/* =====================================
+   BIRTHDAY
+===================================== */
+
+.birthday-screen {
+
+    align-items:
+        flex-start;
+
+}
+
+
+.birthday-content {
+
+    width: 100%;
+
+    max-width: 1000px;
+
+    text-align: center;
+
+    padding-top: 40px;
+
+}
+
+
+.birthday-cake {
+
+    font-size:
+        clamp(70px, 15vw, 120px);
+
+    animation:
+        birthdayBounce 2s infinite;
+
+}
+
+
+.birthday-title {
+
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(
+            2.8rem,
+            10vw,
+            7rem
+        );
+
+    color: var(--light-pink);
+
+    margin: 10px 0;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 25px var(--pink),
+        0 0 60px var(--pink),
+        0 0 100px var(--pink);
+
+    animation:
+        glowText 2s infinite alternate;
+
+}
+
+
+.birthday-name {
+
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(
+            1.7rem,
+            5vw,
+            3.5rem
+        );
+
+    text-shadow:
+        0 0 25px var(--pink);
+
+}
+
+
+.birthday-subtitle {
+
+    color: var(--soft-pink);
+
+    font-size: 1.2rem;
+
+}
+
+
+/* =====================================
+   MESSAGE
+===================================== */
+
+.message-card {
+
+    margin:
+        60px auto;
+
+    padding:
+        35px 30px;
+
+    max-width: 850px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    box-shadow:
+        0 0 35px
+        rgba(255,79,129,.2);
+
+}
+
+
+.message-card h2 {
+
+    color: var(--light-pink);
+
+}
+
+
+.typing-message {
+
+    white-space: pre-line;
+
+    text-align: left;
+
+    line-height: 2;
+
+    font-size: 1.1rem;
+
+    color: #ffeaf0;
+
+    min-height: 400px;
+
+}
+
+
+.typing-message::after {
+
+    content: "|";
+
+    color: var(--light-pink);
+
+    animation:
+        cursorBlink .7s infinite;
+
+}
+
+
+@keyframes cursorBlink {
+
+    0%,49% {
+
+        opacity: 1;
+
+    }
+
+    50%,100% {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =====================================
+   GALLERY
+===================================== */
+
+.gallery-section {
+
+    margin:
+        60px auto;
+
+}
+
+
+.gallery-section h2 {
+
+    color: var(--light-pink);
+
+}
+
+
+.gallery {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+
+    gap: 20px;
+
+}
+
+
+.photo-card {
+
+    padding: 10px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    transition:
+        transform .3s ease;
+
+}
+
+
+.photo-card:hover {
+
+    transform:
+        translateY(-8px)
+        rotate(1deg);
+
+}
+
+
+.photo-card img {
+
+    width: 100%;
+
+    height: 250px;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+}
+
+
+/* =====================================
+   ANSWERS
+===================================== */
+
+.answers-section {
+
+    margin:
+        60px auto;
+
+    padding:
+        35px;
+
+    max-width: 800px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,.08);
+
+}
+
+
+.answers-section h2 {
+
+    color: var(--light-pink);
+
+    text-shadow:
+        0 0 15px var(--pink);
+
+}
+
+
+.answer-box {
+
+    margin: 15px 0;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid
+        rgba(255,126,179,.3);
+
+    animation:
+        answerAppear .6s ease;
+
+}
+
+
+.answer-number {
+
+    color: var(--light-pink);
+
+    font-weight: bold;
+
+}
+
+
+.answer-question {
+
+    margin:
+        10px 0;
+
+}
+
+
+.answer-choice {
+
+    display: inline-block;
+
+    padding:
+        8px 20px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f81,
+            #ff7eb3
+        );
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================
+   SECRET
+===================================== */
+
+.secret-section {
+
+    margin:
+        70px auto;
+
+    padding:
+        40px 25px;
+
+    max-width: 700px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,.08);
+
+}
+
+
+.lock-icon {
+
+    font-size: 65px;
+
+}
+
+
+.secret-input {
+
+    display: block;
+
+    width: 85%;
+
+    max-width: 400px;
+
+    margin:
+        20px auto;
+
+    padding:
+        15px 20px;
+
+    border:
+        2px solid
+        var(--pink);
+
+    border-radius: 30px;
+
+    outline: none;
+
+    background:
+        rgba(0,0,0,.25);
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 18px;
+
+}
+
+
+.secret-input::placeholder {
+
+    color:
+        rgba(255,255,255,.65);
+
+}
+
+
+.secret-input:focus {
+
+    box-shadow:
+        0 0 20px var(--pink);
+
+}
+
+
+.secret-error {
+
+    min-height: 25px;
+
+    color: var(--light-pink);
+
+}
+
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+.secret-message {
+
+    margin-top: 25px;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,.1);
+
+    animation:
+        secretReveal 1s ease;
+
+}
+
+
+.unlocked-icon {
+
+    font-size: 60px;
+
+    animation:
+        heartbeat 1.2s infinite;
+
+}
+
+
+.secret-message h3 {
+
+    font-family: Georgia, serif;
+
+    color: var(--light-pink);
+
+    text-shadow:
+        0 0 15px var(--pink);
+
+}
+
+
+/* =====================================
+   CLOSE
+===================================== */
+
+.close-button {
+
+    margin:
+        40px auto 80px;
+
+    font-size: 18px;
+
+}
+
+
+/* =====================================
+   CLOSING OVERLAY
+===================================== */
+
+.goodbye-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle,
+            #ff8fb3,
+            #8e2de2 45%,
+            #130018
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 1.5s ease;
+
+}
+
+
+.goodbye-overlay.show {
+
+    opacity: 1;
+
+}
+
+
+.goodbye-overlay.fade {
+
+    opacity: 0;
+
+}
+
+
+.goodbye-content {
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 25px;
+
+}
+
+
+.goodbye-heart {
+
+    font-size: 100px;
+
+    animation:
+        heartbeat 1.2s infinite;
+
+}
+
+
+.goodbye-content h1 {
+
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(
+            2rem,
+            7vw,
+            4.5rem
+        );
+
+    text-shadow:
+        0 0 15px white,
+        0 0 40px var(--pink);
+
+}
+
+
+.goodbye-sticker {
+
+    position: absolute;
+
+    font-size: 50px;
+
+    animation:
+        stickerFloat 4s ease forwards;
+
+}
+
+
+.s1 {
+
+    left: 10%;
+
+    top: 20%;
+
+}
+
+
+.s2 {
+
+    right: 10%;
+
+    top: 25%;
+
+}
+
+
+.s3 {
+
+    left: 20%;
+
+    bottom: 15%;
+
+}
+
+
+.s4 {
+
+    right: 20%;
+
+    bottom: 20%;
+
+}
+
+
+@keyframes stickerFloat {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            scale(.2)
+            translateY(80px);
+
+    }
+
+    20% {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+
+    }
+
+    70% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.2)
+            translateY(-30px);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            scale(.7)
+            translateY(-150px);
+
+    }
+
+}
+
+
+/* =====================================
+   GENERAL ANIMATIONS
+===================================== */
+
+@keyframes heartbeat {
+
+    0%,100% {
+
+        transform:
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.2);
+
+    }
+
+}
+
+
+@keyframes birthdayBounce {
+
+    0%,100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-15px);
+
+    }
+
+}
+
+
+@keyframes glowText {
+
+    from {
+
+        filter:
+            brightness(1);
+
+    }
+
+    to {
+
+        filter:
+            brightness(1.5);
+
+    }
+
+}
+
+
+@keyframes answerAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes secretReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.7);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .intro-card,
+    .question-card,
+    .message-card,
+    .answers-section,
+    .secret-section {
+
+        padding:
+            25px 18px;
+
+    }
+
+
+    .answer-buttons {
+
+        flex-direction: column;
+
+        align-items: center;
+
+    }
+
+
+    .yes-button,
+    .no-button {
+
+        width: 80%;
+
+    }
+
+
+    .photo-card img {
+
+        height: 220px;
+
+    }
+
+
+    .typing-message {
+
+        font-size: 1rem;
+
+    }
+
+}
+.previous-button {
+    margin-top: 20px;
+    margin-left: 10px;
+    padding: 14px 25px;
+    border: 2px solid rgba(255, 159, 186, 0.7);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.previous-button:hover {
+    background: rgba(255, 126, 179, 0.25);
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(255, 126, 179, 0.5);
+}

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Birthday Surprise ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         BACKGROUND HEARTS
+    ========================== -->
+
+    <div class="floating-hearts">
+
+        <span>❤️</span>
+        <span>💕</span>
+        <span>💖</span>
+        <span>✨</span>
+        <span>💗</span>
+        <span>💕</span>
+        <span>❤️</span>
+        <span>✨</span>
+
+    </div>
+
+
+    <!-- =========================
+         MUSIC
+    ========================== -->
+
+    <audio id="birthdayMusic"
+           loop
+           preload="auto">
+
+        <source
+            src="music/birthday-song.mp3"
+            type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- =========================
+         SCREEN 1
+    ========================== -->
+
+    <section
+        id="startScreen"
+        class="screen active">
+
+        <div class="start-content">
+
+            <div class="giant-heart">
+                💖
+            </div>
+
+            <h1>
+                Hey, MONA ❤️
+            </h1>
+
+            <p class="subtitle">
+                I made something special just for you...
+            </p>
+
+            <div class="intro-card">
+
+                <h2>
+                    🎂 A Birthday Surprise 🎂
+                </h2>
+
+                <p>
+                    Before you see everything I prepared,
+                    I have a few little questions for you. 😊
+                </p>
+
+                <p>
+                    So take a deep breath...
+                    and let's begin. 💕
+                </p>
+
+                <button
+                    class="main-button"
+                    onclick="startSurprise()">
+
+                    💌 Start Your Surprise
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         QUESTION 1
+    ========================== -->
+
+    <section
+        id="question1"
+        class="screen">
+
+        <div class="question-card">
+
+            <div class="question-number">
+                Question 1 of 5 💕
+            </div>
+
+            <div class="question-icon">
+                ❤️
+            </div>
+
+            <h2>
+                Do you know how special you are to me?
+            </h2>
+
+            <p>
+                Be honest... 😊
+            </p>
+
+            <div class="answer-buttons">
+
+                <button
+                    class="yes-button"
+                    onclick="answerQuestion(
+                    1,
+                    'Do you know how special you are to me?',
+                    'YES ❤️',
+                    'question2'
+                    )">
+
+                    YES ❤️
+
+                </button>
+
+                <button
+                    class="no-button"
+                    onclick="answerQuestion(
+                    1,
+                    'Do you know how special you are to me?',
+                    'NO 😅',
+                    'question2'
+                    )">
+
+                    NO 😅
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         QUESTION 2
+    ========================== -->
+
+    <section
+        id="question2"
+        class="screen">
+
+        <div class="question-card">
+
+            <div class="question-number">
+                Question 2 of 5 💕
+            </div>
+
+            <div class="question-icon">
+                🥰
+            </div>
+
+            <h2>
+                Have I ever made you genuinely smile?
+            </h2>
+
+            <p>
+                Think about those little moments. 😊
+            </p>
+
+            <div class="answer-buttons">
+
+                <button
+                    class="yes-button"
+                    onclick="answerQuestion(
+                    2,
+                    'Have I ever made you genuinely smile?',
+                    'YES 🥰',
+                    'question3'
+                    )">
+
+                    YES 🥰
+
+                </button>
+
+                <button
+                    class="no-button"
+                    onclick="answerQuestion(
+                    2,
+                    'Have I ever made you genuinely smile?',
+                    'NO 😅',
+                    'question3'
+                    )">
+
+                    NO 😅
+
+                </button>
+               <button
+    class="previous-button"
+    onclick="showScreen('question1')">
+    ⬅️ Previous
+</button> 
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         QUESTION 3
+    ========================== -->
+
+    <section
+        id="question3"
+        class="screen">
+
+        <div class="question-card">
+
+            <div class="question-number">
+                Question 3 of 5 💕
+            </div>
+
+            <div class="question-icon">
+                💗
+            </div>
+
+            <h2>
+                Would you like us to make more beautiful memories together?
+            </h2>
+
+            <p>
+                There are still many memories ahead. ✨
+            </p>
+
+            <div class="answer-buttons">
+
+                <button
+                    class="yes-button"
+                    onclick="answerQuestion(
+                    3,
+                    'Would you like us to make more beautiful memories together?',
+                    'YES 💖',
+                    'question4'
+                    )">
+
+                    YES 💖
+
+                </button>
+
+                <button
+                    class="no-button"
+                    onclick="answerQuestion(
+                    3,
+                    'Would you like us to make more beautiful memories together?',
+                    'NO 😅',
+                    'question4'
+                    )">
+
+                    NO 😅
+
+                </button>
+<button
+    class="previous-button"
+    onclick="showScreen('question2')">
+    ⬅️ Previous
+</button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         QUESTION 4
+    ========================== -->
+
+    <section
+        id="question4"
+        class="screen">
+
+        <div class="question-card">
+
+            <div class="question-number">
+                Question 4 of 5 💕
+            </div>
+
+            <div class="question-icon">
+                💞
+            </div>
+
+            <h2>
+                Even though we may not be as cool nowadays,
+                do you know that I still care about you?
+            </h2>
+
+            <p>
+                Things aren't always perfect,
+                but caring doesn't disappear. ❤️
+            </p>
+
+            <div class="answer-buttons">
+
+                <button
+                    class="yes-button"
+                    onclick="answerQuestion(
+                    4,
+                    'Even though we may not be as cool nowadays, do you know that I still care about you?',
+                    'YES ❤️',
+                    'question5'
+                    )">
+
+                    YES ❤️
+
+                </button>
+
+                <button
+                    class="no-button"
+                    onclick="answerQuestion(
+                    4,
+                    'Even though we may not be as cool nowadays, do you know that I still care about you?',
+                    'NO 😅',
+                    'question5'
+                    )">
+
+                    NO 😅
+
+                </button>
+<button
+    class="previous-button"
+    onclick="showScreen('question3')">
+    ⬅️ Previous
+</button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         QUESTION 5
+    ========================== -->
+
+    <section
+        id="question5"
+        class="screen">
+
+        <div class="question-card final-question">
+
+            <div class="question-number">
+                The Final Question 💖
+            </div>
+
+            <div class="question-icon">
+                💗
+            </div>
+
+            <h2>
+                Do you still love me?
+            </h2>
+
+            <p>
+                Take your time... ❤️
+            </p>
+
+            <div class="answer-buttons">
+
+                <button
+                    class="yes-button"
+                    onclick="answerQuestion(
+                    5,
+                    'Do you still love me?',
+                    'YES ❤️',
+                    'birthday'
+                    )">
+
+                    YES ❤️
+
+                </button>
+
+                <button
+                    class="no-button"
+                    onclick="answerQuestion(
+                    5,
+                    'Do you still love me?',
+                    'NO',
+                    'birthday'
+                    )">
+
+                    NO
+
+                </button>
+<button
+    class="previous-button"
+    onclick="showScreen('question4')">
+    ⬅️ Previous
+</button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         BIRTHDAY SCREEN
+    ========================== -->
+
+    <section
+        id="birthday"
+        class="screen birthday-screen">
+
+        <div class="birthday-content">
+
+            <div class="birthday-cake">
+                🎂
+            </div>
+
+            <h1 class="birthday-title">
+                HAPPY BIRTHDAY
+            </h1>
+
+            <h2 class="birthday-name">
+                TO YOU, MONA ❤️
+            </h2>
+
+            <p class="birthday-subtitle">
+                Today is all about celebrating YOU. 🥰
+            </p>
+
+
+            <!-- HEARTFELT MESSAGE -->
+
+            <div class="message-card">
+
+                <h2>
+                    💌 A Message From My Heart
+                </h2>
+
+                <div
+                    id="typingMessage"
+                    class="typing-message">
+                </div>
+
+            </div>
+
+
+            <!-- PHOTO GALLERY -->
+
+            <div class="gallery-section">
+
+                <h2>
+                    📸 Beautiful Memories
+                </h2>
+
+                <div class="gallery">
+
+                    <div class="photo-card">
+
+                        <img
+                            src="images/photo1.jpg"
+                            alt="Beautiful memory">
+
+                    </div>
+
+                    <div class="photo-card">
+
+                        <img
+                            src="images/photo2.jpg"
+                            alt="Beautiful memory">
+
+                    </div>
+
+                    <div class="photo-card">
+
+                        <img
+                            src="images/photo3.jpg"
+                            alt="Beautiful memory">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANSWERS -->
+
+            <div class="answers-section">
+
+                <h2>
+                    💌 Your Answers
+                </h2>
+
+                <p>
+                    Here's what you chose along the way... ❤️
+                </p>
+
+                <div id="finalAnswers">
+
+                    <p>
+                        Loading your answers...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SECRET MESSAGE -->
+
+            <div class="secret-section">
+
+                <div
+                    id="lockIcon"
+                    class="lock-icon">
+
+                    🔒
+
+                </div>
+
+                <h2>
+                    One Last Little Surprise 💌
+                </h2>
+
+                <p>
+                    There's one secret message waiting for you.
+                </p>
+
+                <p>
+                    Enter my name to unlock it ❤️
+                </p>
+
+                <input
+                    id="secretName"
+                    class="secret-input"
+                    type="text"
+                    placeholder="Type my name..."
+                    autocomplete="off">
+
+                <button
+                    class="secret-button"
+                    onclick="unlockSecret()">
+
+                    🔓 Unlock Secret Message
+
+                </button>
+
+                <p
+                    id="secretError"
+                    class="secret-error">
+                </p>
+
+
+                <div
+                    id="secretMessage"
+                    class="secret-message hidden">
+
+                    <div class="unlocked-icon">
+                        💖
+                    </div>
+
+                    <h2>
+                        🔓 Secret Unlocked!
+                    </h2>
+
+                    <p>
+                        Keep smiling.<br>
+                        Keep dreaming.<br>
+                        Keep shining. ✨
+                    </p>
+
+                    <h3>
+                        Small girl with a big dream. 💖
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLOSE -->
+
+            <button
+                class="close-button"
+                onclick="closePage()">
+
+                ❤️ Close Page
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
